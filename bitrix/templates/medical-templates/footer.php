@@ -4,47 +4,6 @@
 
 <div class="footer">
     <div class="container">
-        <div class="footer__wrapper footer__row">
-            <div class="footer__col">
-                <div class="footer__subscribe">
-                    <i class="icon-email_big"></i>
-                    <span>Подпишитесь! Новинки, скидки, предложения!</span>
-                </div>
-            </div>
-            <div class="footer__col">
-
-                <?$APPLICATION->IncludeComponent(
-	"bitrix:sender.subscribe", 
-	"sender.subscribe", 
-	array(
-		"AJAX_MODE" => "N",
-		"AJAX_OPTION_ADDITIONAL" => "",
-		"AJAX_OPTION_HISTORY" => "N",
-		"AJAX_OPTION_JUMP" => "N",
-		"AJAX_OPTION_STYLE" => "Y",
-		"CACHE_TIME" => "3600",
-		"CACHE_TYPE" => "N",
-		"CONFIRMATION" => "N",
-		"HIDE_MAILINGS" => "N",
-		"SET_TITLE" => "N",
-		"SHOW_HIDDEN" => "N",
-		"USER_CONSENT" => "N",
-		"USER_CONSENT_ID" => "1",
-		"USER_CONSENT_IS_CHECKED" => "N",
-		"USER_CONSENT_IS_LOADED" => "N",
-		"USE_PERSONALIZATION" => "Y",
-		"COMPONENT_TEMPLATE" => "sender.subscribe",
-		"COMPOSITE_FRAME_MODE" => "N",
-		"COMPOSITE_FRAME_TYPE" => "AUTO"
-	),
-	false
-);?>
-
-            </div>
-        </div>
-    </div>
-    <hr>
-    <div class="container">
         <div class="footer__row">
             <div class="footer__col">
 
@@ -116,7 +75,7 @@
 			3 => "MAIL",
 			4 => "QUERY",
 		),
-		"USE_CAPTCHA" => "N",
+		"USE_CAPTCHA" => "Y",
 		"COMPONENT_TEMPLATE" => "popup-callback",
 		"COMPOSITE_FRAME_MODE" => "N",
 		"COMPOSITE_FRAME_TYPE" => "AUTO"

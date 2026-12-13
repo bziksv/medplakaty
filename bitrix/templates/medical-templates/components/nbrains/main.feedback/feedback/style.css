@@ -21,3 +21,39 @@ span.mf-req {color:red;}
     font-weight: bold;
 }
 
+
+.mfeedback .mf-name textarea{
+    min-height: 88px;
+    max-height: 140px;
+    resize: vertical;
+}
+
+.mf-captcha-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.mf-captcha img{
+    display: block;
+    flex: 0 0 auto;
+    width: 200px;
+    height: 48px;
+    box-sizing: border-box;
+    border: 1px solid #E5E5E5;
+    background: #fff;
+}
+.mfeedback-p .mf-captcha input[type="text"],
+.mfeedback .mf-captcha input[type="text"]{
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: 48px;
+    box-sizing: border-box;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.schemes_3 .mfeedback,
+.schemes_3 .mfeedback .mf-text,
+.schemes_3 .mfeedback label{
+    color: #fff;
+}

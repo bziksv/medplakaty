@@ -38,6 +38,37 @@ function validateConsentForm($checkbox, $error) {
     return false;
 }
 
+function normalizeCaptchaInput(value) {
+    return String(value || '').replace(/\D+/g, '').slice(0, 5);
+}
+
+$(document).on('input', 'input[name="captcha_word"]', function () {
+    var cleaned = normalizeCaptchaInput(this.value);
+    if (this.value !== cleaned) {
+        this.value = cleaned;
+    }
+});
+
+function validateFormCaptcha(formEl, onError) {
+    var $form = $(formEl);
+    var $input = $form.find('[name="captcha_word"]');
+    var value;
+    if (!$input.length) {
+        return true;
+    }
+    value = normalizeCaptchaInput($input.val());
+    $input.val(value);
+    if (/^\d{5}$/.test(value)) {
+        return true;
+    }
+    if (typeof onError === 'function') {
+        onError(value ? 'Введите 5 цифр с картинки' : 'Введите код с картинки');
+    } else if (typeof alertify !== 'undefined') {
+        alertify.error(value ? 'Введите 5 цифр с картинки' : 'Введите код с картинки');
+    }
+    return false;
+}
+
 function handleCallbackFormResult() {
     var $callback = $('#callback');
     if (!$callback.length) {
@@ -79,12 +110,25 @@ $(function() {
         $callbackForm.on('submit', function(e) {
             var $form = $(this);
             ensureBitrixSessid($form);
+            if (!validateFormCaptcha(this)) {
+                e.preventDefault();
+                return false;
+            }
             if (!validateConsentForm($('#callback-consent'), $form.find('.mf-consent-error'))) {
                 e.preventDefault();
                 return false;
             }
         });
     }
+
+    $(document).on('submit', '.mfeedback form, .bx-authform form', function(e) {
+        var $form = $(this);
+        ensureBitrixSessid($form);
+        if (!validateFormCaptcha(this)) {
+            e.preventDefault();
+            return false;
+        }
+    });
 
     $('#callback-consent').on('change', function() {
         if ($(this).is(':checked')) {

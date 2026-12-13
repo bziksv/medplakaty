@@ -80,6 +80,33 @@ span.bx-authform-starrequired{
 .bx-authform-formgroup-container .bx-captcha{
 	margin-bottom: 10px;
 }
+.bx-captcha-row{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.bx-captcha-row .bx-captcha{
+	margin: 0;
+	flex: 0 0 auto;
+}
+.bx-captcha-row .bx-captcha img{
+	display: block;
+	width: 200px;
+	height: 48px;
+	box-sizing: border-box;
+	border: 1px solid #CCD5DB;
+	background: #fff;
+}
+.bx-captcha-row .bx-authform-input-container{
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.bx-captcha-row .bx-authform-input-container input[type="text"]{
+	height: 48px;
+	box-sizing: border-box;
+	padding-top: 0;
+	padding-bottom: 0;
+}
 
 .bx-authform-description-container{
 	font-size: 13px;
@@ -94,6 +121,10 @@ span.bx-authform-starrequired{
 	line-height: 1.2;
 	margin-bottom: 5px;
 	vertical-align: top;
+	text-decoration: none;
+}
+.bx-authform-link-container a:hover{
+	text-decoration: underline;
 }
 
 hr.bxe-light{
